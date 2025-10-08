@@ -1,47 +1,40 @@
-import React from "react";
+import React from 'react';
 
-
-export default function ListItem({ item }) {
-    const { listing_id, url, MainImage, title, currency_code, price, quantity } = item;
-    console.log(item);
-
-    if (item.state !== 'active') {
-        return null;
+export default function ListItem(props) {
+    
+    const {item} = props;
+    console.log(item.title);
+    let stockLvl;
+    if (item.quantity < 11) {
+        stockLvl = 'low';
+    } else if (item.quantity > 11 && item.quantity < 21) {
+        stockLvl = 'medium';
+    } else if (item.quantity > 20) {
+        stockLvl = 'hight';
     }
-    let name = title.length > 50 ? `${title.slice(0, 50)}...` : title;
-    let levelClass;
-    let priceCurrency;
-
-    if (currency_code === 'USD') {
-        priceCurrency = `$${price}`;
-    } else if (currency_code === 'EUR') {
-        priceCurrency = `€${price}`;
-    } else {
-        priceCurrency = `${price} ${currency_code}`;
-    }
-
-    if (quantity <= 10) {
-        levelClass = 'level-low';
-    } else if (quantity <= 20) {
-        levelClass = 'level-medium';
-    } else {
-        levelClass = 'level-high';
+    let isGlobalCur = false;
+    let currSymbol;
+    if (item.currency_code === 'USD') {
+        isGlobalCur = true;
+        currSymbol = '$';
+    } else if (item.currency_code === 'EUR') {
+        isGlobalCur = true;
+        currSymbol = '€';
     }
 
     return (
-        <>
-            <div className='item' key={listing_id} >
-                <div className="item-image">
-                    <a href={url}>
-                        <img src={MainImage.url_570xN} alt='картинка' />
-                    </a>
-                </div>
-                <div className="item-details">
-                    <p className="item-title">{name}</p>
-                    <p className="item-price">{priceCurrency}</p>
-                    <p className={`item-quantity ${levelClass}`}>{quantity}</p>
-                </div>
+        <div className="item">
+            <div className="item-image">
+                <a href={item.url}>
+                    <img src={item.MainImage && item.MainImage.url_570xN} alt="Item" />
+                </a>
             </div>
-        </>
+            <div className="item-details">
+            <p className="item-title">{item.title && item.title.length > 50 ? item.title.slice(0, 50) + '…' : item.title}</p>
+            <p className="item-price">{isGlobalCur ? `${currSymbol}${Number(item.price).toFixed(2)}` : `${Number(item.price).toFixed(2)} ${item.currency_code}`}</p>
+            <p className={`item-quantity level-${stockLvl}`}>{item.quantity} left</p>
+            </div>
+        </div>
     );
+
 }

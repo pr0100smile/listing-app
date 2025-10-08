@@ -1,12 +1,14 @@
 import React from 'react';
 import './App.css';
 import Listing from './components/Listing';
-import data from './data/etsy.json';
+import etsy from './data/etsy';
 
 
 function App() {
   return (
-    <Listing items={data} />
+    <div className="App">
+      <Listing items={etsy}/>
+    </div>
   );
 }
 
